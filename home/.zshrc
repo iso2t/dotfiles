@@ -111,3 +111,11 @@ alias zja='zellij attach'
 workspace() {
     zellij attach --create "${1:-${PWD:t}}"
 }
+
+# Dotfiles
+export DOTFILES_DIR="$HOME/Documents/Projects/dotfiles"
+
+alias dotfiles='cd "$DOTFILES_DIR"'
+alias stow-check='stow --simulate --verbose --dir="$DOTFILES_DIR" --target="$HOME" home'
+alias stow-apply='stow --verbose --dir="$DOTFILES_DIR" --target="$HOME" home'
+alias stow-remove='stow --delete --verbose --dir="$DOTFILES_DIR" --target="$HOME" home'
