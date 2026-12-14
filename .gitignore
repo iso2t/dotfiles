@@ -1,0 +1,22 @@
+# Temporary files
+*.bak
+*.swp
+*.tmp
+*.log
+
+# Cache
+.cache/
+.zcompdump*
+
+# History
+.zsh_history
+.bash_history
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# System files
+.DS_Store

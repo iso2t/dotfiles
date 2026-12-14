@@ -1,0 +1,87 @@
+font-family = "Monaspace Neon NF SemiBold"
+font-size = 16
+font-style = SemiBold
+
+# Ligatures and texture healing
+font-feature = +calt
+font-feature = +liga
+
+# Monaspace stylistic sets
+font-feature = +ss01
+font-feature = +ss02
+font-feature = +ss03
+font-feature = +ss04
+font-feature = +ss05
+font-feature = +ss06
+font-feature = +ss07
+font-feature = +ss08
+font-feature = +ss09
+
+# Appearance
+theme = GitHub Dark Colorblind
+window-theme = ghostty
+window-padding-x = 400
+window-padding-y = 30
+window-padding-balance = true
+window-padding-color = background
+
+# GTK appearance
+gtk-titlebar = true
+gtk-titlebar-style = tabs
+gtk-toolbar-style = flat
+gtk-wide-tabs = false
+gtk-tabs-location = top
+gtk-custom-css = ./custom.css
+window-titlebar-background = #161b22
+window-titlebar-foreground = #c9d1d9
+
+# Typography
+adjust-cell-height = 10%
+
+# Cursor
+cursor-style = block
+cursor-style-blink = true
+cursor-color = #58a6ff
+
+# Prevent shell integration from overriding the cursor
+shell-integration-features = no-cursor
+
+# Mouse
+mouse-hide-while-typing = true
+
+# Create splits
+keybind = ctrl+shift+d=new_split:right
+keybind = ctrl+shift+s=new_split:down
+
+# Navigate splits
+keybind = ctrl+alt+h=goto_split:left
+keybind = ctrl+alt+j=goto_split:down
+keybind = ctrl+alt+k=goto_split:up
+keybind = ctrl+alt+l=goto_split:right
+
+# Manage splits
+keybind = ctrl+shift+z=toggle_split_zoom
+keybind = ctrl+shift+e=equalize_splits
+
+# Working directory
+tab-inherit-working-directory = true
+split-inherit-working-directory = true
+
+# 50 MB scrollback buffer
+scrollback-limit = 50000000
+
+# Automatically detect shell
+shell-integration = detect
+
+# Start maximized
+maximize = true
+
+# Inherit font size between windows
+window-inherit-font-size = true
+
+# Keep close confirmation for running processes
+confirm-close-surface = true
+
+# Splits
+split-divider-color = #30363d
+unfocused-split-opacity = 0.85

@@ -1,0 +1,33 @@
+/* GitHub Dark Colorblind */
+
+headerbar {
+    background-color: #161b22;
+    color: #c9d1d9;
+    box-shadow: none;
+    border-bottom: 1px solid #30363d;
+}
+
+tabbar tabbox {
+    background-color: #161b22;
+}
+
+tabbar tabbox tab {
+    color: #8b949e;
+    border-radius: 4px;
+}
+
+tabbar tabbox tab:selected {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    box-shadow: inset 0 -2px #58a6ff;
+}
+
+tabbar tabbox tab:hover:not(:selected) {
+    background-color: #21262d;
+}
+
+popover > contents {
+    background-color: #161b22;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+}

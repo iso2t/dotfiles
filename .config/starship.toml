@@ -1,0 +1,70 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "github_colorblind"
+add_newline = true
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$cmake\
+$cmd_duration\
+$line_break\
+$character"""
+
+[palettes.github_colorblind]
+background = "#0d1117"
+surface = "#161b22"
+border = "#30363d"
+foreground = "#c9d1d9"
+muted = "#8b949e"
+blue = "#58a6ff"
+orange = "#ec8e2c"
+purple = "#bc8cff"
+yellow = "#d29922"
+cyan = "#39c5cf"
+
+[username]
+show_always = true
+style_user = "muted"
+style_root = "bold orange"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "muted"
+format = "[@$hostname]($style) "
+
+[directory]
+style = "bold blue"
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = "…/"
+read_only = " "
+format = "[$path]($style)[$read_only](orange) "
+
+[git_branch]
+symbol = " "
+style = "purple"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "orange"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[cmake]
+symbol = "△ "
+style = "cyan"
+format = "[$symbol$version]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "muted"
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[❯](bold blue)"
+error_symbol = "[❯](bold orange)"
+vimcmd_symbol = "[❮](bold purple)"
