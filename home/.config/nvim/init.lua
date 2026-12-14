@@ -14,3 +14,6 @@ require("config.commands")
 
 -- Plugin manager
 require("config.lazy")
+
+-- Allow Mouse
+vim.opt.mouse = "a"

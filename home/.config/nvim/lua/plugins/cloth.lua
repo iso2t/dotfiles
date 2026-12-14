@@ -1,4 +1,4 @@
 return {
-    dir = vim.fn.expand("~/Documents/Projects/cloth.nvim"),
+    "iso2t/cloth.nvim",
     lazy = false,
 }
