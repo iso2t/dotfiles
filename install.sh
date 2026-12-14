@@ -1,0 +1,106 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKUP_DIR="$HOME/.local/state/dotfiles/backups/$(date +%Y%m%d-%H%M%S)-$$"
+
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+
+# Run as a regular user
+if [[ "$EUID" -eq 0 ]]; then
+    echo "Do not run this script as root."
+    exit 1
+fi
+
+# Verify Fedora
+source /etc/os-release
+
+if [[ "$ID" != "fedora" ]]; then
+    echo "This installer is intended for Fedora."
+    exit 1
+fi
+
+echo "Installing development environment..."
+
+# Install packages
+echo "[1/4] Installing packages..."
+
+mapfile -t PACKAGES < <(
+    grep -vE '^[[:space:]]*(#|$)' "$DOTFILES_DIR/packages.txt"
+)
+
+sudo dnf install "${PACKAGES[@]}"
+
+# Install external packages
+echo "[2/4] Checking external packages..."
+
+if ! command -v ghostty >/dev/null 2>&1; then
+    sudo dnf copr enable scottames/ghostty
+    sudo dnf install ghostty
+fi
+
+if ! command -v starship >/dev/null 2>&1; then
+    sudo dnf copr enable atim/starship
+    sudo dnf install starship
+fi
+
+# Backup existing configurations
+echo "[3/4] Checking existing configurations..."
+
+CONFIGS=(
+    ".zshrc"
+    ".config/ghostty"
+    ".config/nvim"
+    ".config/starship.toml"
+)
+
+for config in "${CONFIGS[@]}"; do
+    if [[ ! -e "$DOTFILES_DIR/home/$config" ]]; then
+        echo "Missing repository configuration: $config"
+        exit 1
+    fi
+done
+
+mkdir -p "$HOME/.config"
+
+for config in "${CONFIGS[@]}"; do
+    target="$HOME/$config"
+    source_file="$DOTFILES_DIR/home/$config"
+
+    # Skip configurations already linked correctly
+    if [[ "$target" -ef "$source_file" ]]; then
+        echo "Already configured: $config"
+        continue
+    fi
+
+    # Preserve existing configurations
+    if [[ -e "$target" || -L "$target" ]]; then
+        mkdir -p "$BACKUP_DIR/$(dirname "$config")"
+        echo "Backing up $config to $BACKUP_DIR"
+        mv -- "$target" "$BACKUP_DIR/$config"
+    fi
+done
+
+# Link dotfiles
+echo "[4/4] Linking dotfiles..."
+
+stow --simulate \
+    --dir="$DOTFILES_DIR" \
+    --target="$HOME" home
+
+stow --verbose \
+    --dir="$DOTFILES_DIR" \
+    --target="$HOME" home
+
+echo
+echo "Development environment installed."
+
+if [[ -d "$BACKUP_DIR" ]]; then
+    echo "Configuration backups: $BACKUP_DIR"
+fi
+
+echo "To make Zsh your default shell:"
+echo 'chsh -s "$(command -v zsh)"'
+

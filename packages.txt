@@ -1,0 +1,39 @@
+# Core utilities
+git
+curl
+wget
+unzip
+stow
+
+# Shell
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+
+# Terminal utilities
+eza
+bat
+fzf
+fd-find
+zoxide
+fastfetch
+ripgrep
+wl-clipboard
+
+# Editor
+neovim
+
+# Development tools
+gcc
+gcc-c++
+clang
+clang-tools-extra
+llvm
+llvm-devel
+cmake
+ninja-build
+make
+gdb
+lldb
+python3
+python3-pip
