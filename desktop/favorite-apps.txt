@@ -1,0 +1,1 @@
+['org.gnome.Nautilus.desktop', 'google-chrome.desktop', 'com.mitchellh.ghostty.desktop', 'org.gnome.Software.desktop', 'org.gnome.TextEditor.desktop', 'jetbrains-toolbox.desktop', 'jetbrains-idea-0f9c0eec-f05c-481f-9a8f-7ecb6ea78206.desktop', 'jetbrains-clion-87436e75-2c5c-4909-a693-af35881c1dcd.desktop', 'jetbrains-pycharm-d5f85cd0-6d0c-4d62-8277-40b4bee87055.desktop']

@@ -52,6 +52,8 @@ alias desktop-backup='bash "$DOTFILES_DIR/scripts/backup-desktop.sh"'
 alias desktop-restore='bash "$DOTFILES_DIR/scripts/restore-desktop.sh"'
 alias fonts-install='bash "$DOTFILES_DIR/scripts/install-fonts.sh"'
 alias tools-install='bash "$DOTFILES_DIR/scripts/install-tools.sh"'
+alias themes-install='bash "$DOTFILES_DIR/scripts/install-themes.sh"'
+alias extensions-install='bash "$DOTFILES_DIR/scripts/install-extensions.sh"'
 
 # Neovim in new window
 nvim() {

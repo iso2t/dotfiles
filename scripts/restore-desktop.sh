@@ -39,6 +39,12 @@ while IFS= read -r extension; do
     fi
 done < "$SOURCE/enabled-extensions.txt"
 
+# Restore dock favorites
+if [[ -f "$SOURCE/favorite-apps.txt" ]]; then
+    gsettings set org.gnome.shell favorite-apps \
+        "$(cat "$SOURCE/favorite-apps.txt")"
+fi
+
 echo "Desktop preferences restored."
 echo "Previous settings backed up to $BACKUP"
 echo "Log out and back in if necessary."

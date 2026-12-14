@@ -134,11 +134,19 @@ bash "$DOTFILES_DIR/scripts/install-fonts.sh"
 echo "Installing personal utilities..."
 bash "$DOTFILES_DIR/scripts/install-tools.sh"
 
-# Restore desktop preferences from a GNOME session
+# Restore GNOME desktop environment
 if [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
-    echo "Restoring GNOME desktop..."
+
+    echo "Installing desktop themes..."
+    bash "$DOTFILES_DIR/scripts/install-themes.sh"
+
+    echo "Installing GNOME extensions..."
+    bash "$DOTFILES_DIR/scripts/install-extensions.sh"
+
+    echo "Restoring GNOME preferences..."
     bash "$DOTFILES_DIR/scripts/restore-desktop.sh"
+
 else
     echo "Desktop restoration skipped."
-    echo "Run scripts/restore-desktop.sh from GNOME."
+    echo "Run desktop installation scripts from GNOME."
 fi

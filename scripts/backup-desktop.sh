@@ -30,4 +30,8 @@ dconf dump /org/gnome/shell/extensions/ \
 gnome-extensions list --enabled \
     > "$DEST/enabled-extensions.txt"
 
+# Dock favorites
+gsettings get org.gnome.shell favorite-apps \
+    > "$DEST/favorite-apps.txt"
+
 echo "Desktop preferences saved to $DEST"

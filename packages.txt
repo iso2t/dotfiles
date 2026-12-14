@@ -47,3 +47,17 @@ fontconfig
 
 # Cloth native interoperability
 clang-devel
+
+# Desktop appearance
+papirus-icon-theme
+papirus-icon-theme-dark
+gnome-tweaks
+gnome-shell-extension-background-logo
+
+# Extension installation
+jq
+zip
+xz
+
+# Animated wallpaper
+mpv
