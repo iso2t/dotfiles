@@ -48,6 +48,10 @@ alias la='eza -lah --icons=auto --group-directories-first --git'
 alias tree='eza --tree --icons=auto'
 alias preview='bat'
 alias qq='qwer -alh'
+alias desktop-backup='bash "$DOTFILES_DIR/scripts/backup-desktop.sh"'
+alias desktop-restore='bash "$DOTFILES_DIR/scripts/restore-desktop.sh"'
+alias fonts-install='bash "$DOTFILES_DIR/scripts/install-fonts.sh"'
+alias tools-install='bash "$DOTFILES_DIR/scripts/install-tools.sh"'
 
 # Neovim in new window
 nvim() {
@@ -122,3 +126,7 @@ alias stow-remove='stow --delete --verbose --dir="$DOTFILES_DIR" --target="$HOME
 
 # Git
 alias lg='lazygit'
+
+# Cloth Compiler Shorthand
+# # Debug builds
+alias make-debug='make -j"$(nproc)" BUILD_DIR=build/debug CXXFLAGS="-Wall -Wextra -g3 -O0" CFLAGS="-g3 -O0"'

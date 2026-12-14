@@ -125,3 +125,20 @@ if ! git config --global --get-all include.path |
     git config --global --add include.path \
         '~/.config/delta/gitconfig'
 fi
+
+# Install fonts
+echo "Installing fonts..."
+bash "$DOTFILES_DIR/scripts/install-fonts.sh"
+
+# Install personal development utilities
+echo "Installing personal utilities..."
+bash "$DOTFILES_DIR/scripts/install-tools.sh"
+
+# Restore desktop preferences from a GNOME session
+if [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
+    echo "Restoring GNOME desktop..."
+    bash "$DOTFILES_DIR/scripts/restore-desktop.sh"
+else
+    echo "Desktop restoration skipped."
+    echo "Run scripts/restore-desktop.sh from GNOME."
+fi

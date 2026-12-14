@@ -1,0 +1,71 @@
+[dash-to-dock]
+apply-custom-theme=false
+autohide=true
+background-color='#161b22'
+background-opacity=0.70297029702970293
+custom-background-color=true
+dash-max-icon-size=32
+dock-fixed=false
+dock-position='BOTTOM'
+extend-height=false
+height-fraction=0.80000000000000004
+hide-delay=0.20000000000000001
+intellihide=true
+intellihide-mode='ALL_WINDOWS'
+multi-monitor=false
+preferred-monitor=-2
+preferred-monitor-by-connector='DP-4'
+require-pressure-to-show=false
+show-delay=0.10000000000000001
+transparency-mode='FIXED'
+
+[gnome-wallpaper-engine]
+current-wallpaper='1t0vn1vg231i1.gif'
+
+[just-perfection]
+animation=5
+clock-menu-position=0
+panel-button-padding-size=9
+panel-icon-size=16
+panel-in-overview=true
+panel-indicator-padding-size=21
+panel-size=0
+support-notifier-type=0
+
+[panel-islands]
+corner-radius=7.5889328063241104
+enable-shadow=true
+island-color='#161b22'
+margin=17.323943661971832
+opacity=0.70297029702970293
+panel-height=33.151750972762642
+
+[space-bar/appearance]
+application-styles='.space-bar {\n  -natural-hpadding: 12px;\n}\n\n.space-bar-workspace-label.active {\n  margin: 0 4px;\n  background-color: rgba(255,255,255,0.3);\n  color: rgba(255,255,255,1);\n  border-color: rgba(0,0,0,0);\n  font-weight: 700;\n  border-radius: 4px;\n  border-width: 0px;\n  padding: 3px 8px;\n}\n\n.space-bar-workspace-label.inactive {\n  margin: 0 4px;\n  background-color: rgba(0,0,0,0);\n  color: rgba(255,255,255,1);\n  border-color: rgba(0,0,0,0);\n  font-weight: 700;\n  border-radius: 4px;\n  border-width: 0px;\n  padding: 3px 8px;\n}\n\n.space-bar-workspace-label.inactive.empty {\n  margin: 0 4px;\n  background-color: rgba(0,0,0,0);\n  color: rgba(255,255,255,0.5);\n  border-color: rgba(0,0,0,0);\n  font-weight: 700;\n  border-radius: 4px;\n  border-width: 0px;\n  padding: 3px 8px;\n}'
+
+[space-bar/state]
+version=40
+
+[vitals]
+alphabetize=false
+fixed-widths=true
+gpu-colors=@as []
+hide-icons=false
+hide-zeros=true
+hot-sensors=['_processor_usage_', '__temperature_avg__', '_gpu#1_utilization_', '_gpu#1_power_', '__network-rx_boot__', '_storage_free_', '_memory_usage_']
+icon-style=1
+include-processor-cores=true
+include-static-gpu-info=true
+memory-colors=@as []
+memory-measurement=1
+menu-centered=false
+processor-colors=@as []
+show-gpu=true
+show-network=true
+show-system=false
+system-colors=@as []
+temperature-colors=@as []
+unit=1
+update-time=3
+use-higher-precision=false
+use-processor-cpufreq=true

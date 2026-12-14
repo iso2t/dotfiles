@@ -1,0 +1,16 @@
+[/]
+clock-format='24h'
+clock-show-date=true
+clock-show-seconds=true
+clock-show-weekday=true
+color-scheme='prefer-dark'
+cursor-size=22
+cursor-theme='Bibata-Modern-Classic'
+document-font-name='Monaspace Neon NF 11'
+enable-animations=true
+font-antialiasing='grayscale'
+font-hinting='slight'
+font-name='Monaspace Neon NF Medium 11'
+icon-theme='Papirus-Dark'
+monospace-font-name='Monaspace Neon NF Semi-Bold 12'
+toolkit-accessibility=false

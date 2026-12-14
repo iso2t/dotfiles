@@ -40,3 +40,10 @@ python3-pip
 
 # Git tooling
 git-delta
+
+# Desktop configuration
+dconf
+fontconfig
+
+# Cloth native interoperability
+clang-devel
