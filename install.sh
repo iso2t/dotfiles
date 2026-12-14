@@ -54,6 +54,7 @@ CONFIGS=(
     ".config/ghostty"
     ".config/nvim"
     ".config/starship.toml"
+    ".config/zellij"
 )
 
 for config in "${CONFIGS[@]}"; do
@@ -104,3 +105,8 @@ fi
 echo "To make Zsh your default shell:"
 echo 'chsh -s "$(command -v zsh)"'
 
+# Auto install Zellij
+if ! command -v zellij >/dev/null 2>&1; then
+    sudo dnf copr enable frodo/zellij
+    sudo dnf install zellij
+fi

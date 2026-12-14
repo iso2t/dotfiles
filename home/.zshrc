@@ -1,4 +1,3 @@
-
 # .zshrc
 
 # User specific environment
@@ -103,3 +102,12 @@ source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 # Syntax highlighting (keep this last)
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+# Zellij
+alias zj='zellij'
+alias zjl='zellij list-sessions'
+alias zja='zellij attach'
+
+# Create or attach to a project workspace
+workspace() {
+    zellij attach --create "${1:-${PWD:t}}"
+}
