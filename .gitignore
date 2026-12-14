@@ -20,3 +20,6 @@
 
 # System files
 .DS_Store
+
+# Lazygit local state
+home/.config/lazygit/state.yml

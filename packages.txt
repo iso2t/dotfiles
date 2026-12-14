@@ -37,3 +37,6 @@ gdb
 lldb
 python3
 python3-pip
+
+# Git tooling
+git-delta

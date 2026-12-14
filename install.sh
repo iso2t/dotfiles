@@ -46,6 +46,11 @@ if ! command -v starship >/dev/null 2>&1; then
     sudo dnf install starship
 fi
 
+if ! command -v lazygit >/dev/null 2>&1; then
+    sudo dnf copr enable dejan/lazygit
+    sudo dnf install lazygit
+fi
+
 # Backup existing configurations
 echo "[3/4] Checking existing configurations..."
 
@@ -55,6 +60,8 @@ CONFIGS=(
     ".config/nvim"
     ".config/starship.toml"
     ".config/zellij"
+    ".config/lazygit/config.yml"
+    ".config/delta/gitconfig"	
 )
 
 for config in "${CONFIGS[@]}"; do
@@ -109,4 +116,12 @@ echo 'chsh -s "$(command -v zsh)"'
 if ! command -v zellij >/dev/null 2>&1; then
     sudo dnf copr enable frodo/zellij
     sudo dnf install zellij
+fi
+
+# Register shared Git configuration
+if ! git config --global --get-all include.path |
+    grep -Fxq '~/.config/delta/gitconfig'; then
+
+    git config --global --add include.path \
+        '~/.config/delta/gitconfig'
 fi

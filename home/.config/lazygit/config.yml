@@ -1,0 +1,24 @@
+gui:
+  mouseEvents: true
+  nerdFontsVersion: "3"
+  showFileIcons: true
+  sidePanelWidth: 0.25
+
+  theme:
+    activeBorderColor:
+      - "#58a6ff"
+      - bold
+    inactiveBorderColor:
+      - "#30363d"
+    selectedLineBgColor:
+      - "#21262d"
+    optionsTextColor:
+      - "#58a6ff"
+    unstagedChangesColor:
+      - "#f0883e"
+    defaultFgColor:
+      - "#c9d1d9"
+
+git:
+  diffRenderers:
+    - command: delta --dark --paging=never --side-by-side=false

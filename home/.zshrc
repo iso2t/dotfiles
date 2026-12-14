@@ -119,3 +119,6 @@ alias dotfiles='cd "$DOTFILES_DIR"'
 alias stow-check='stow --simulate --verbose --dir="$DOTFILES_DIR" --target="$HOME" home'
 alias stow-apply='stow --verbose --dir="$DOTFILES_DIR" --target="$HOME" home'
 alias stow-remove='stow --delete --verbose --dir="$DOTFILES_DIR" --target="$HOME" home'
+
+# Git
+alias lg='lazygit'
